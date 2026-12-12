@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://naihee.com/site/census/index.html</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://naihee.com/box/gallery/index.html</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -57,15 +66,6 @@
   
   <url>
     <loc>https://naihee.com/personal/bb/index.html</loc>
-    
-    <lastmod>2026-12-12</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://naihee.com/site/census/index.html</loc>
     
     <lastmod>2026-12-12</lastmod>
     

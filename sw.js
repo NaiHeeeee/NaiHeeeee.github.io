@@ -11,7 +11,7 @@ workbox.core.clientsClaim();
 
 // 注册成功后要立即缓存的资源列表
 // 具体缓存列表在gulpfile.js中配置，见下文
-workbox.precaching.precacheAndRoute([{"revision":"cccdecc8928ff6e9af5836d90bb50f31","url":"./404.html"},{"revision":"dd43f7301435eaf4551c126fa5650423","url":"./index.html"},{"revision":"9c021365a2a097cec4d3fe05e2a0a785","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"e4f0d6dbe4e36c958cac570aec4b16cc","url":"./manifest.json"}], {
+workbox.precaching.precacheAndRoute([{"revision":"a76e436d27df57e8227473ecd8196f4f","url":"./404.html"},{"revision":"90d072c22499325e05ca4408a59e92ad","url":"./index.html"},{"revision":"9c021365a2a097cec4d3fe05e2a0a785","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"e4f0d6dbe4e36c958cac570aec4b16cc","url":"./manifest.json"}], {
   ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
   directoryIndex: "index.html",
 });
@@ -60,6 +60,13 @@ const regionKey = '/__asset-region';
 let mainlandUntil = regionCache.then(cache => cache.match(regionKey))
   .then(response => response ? response.text() : 0).catch(() => 0);
 self.addEventListener('message', event => {
+  if (event.data?.type === 'blog-version') {
+    event.source.postMessage({
+      type: 'blog-version',
+      version: workbox.precaching.getCacheKeyForURL('/index.html')
+    });
+    return;
+  }
   if (event.data?.type !== 'asset-region') return;
   const until = event.data.mainland === true ? Date.now() + 43200000 : 0;
   mainlandUntil = Promise.resolve(until);
