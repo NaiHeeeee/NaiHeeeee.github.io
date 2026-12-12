@@ -283,6 +283,49 @@ body #waifu:not(.waifu-closing) {
 margin-bottom: 0;
 transform: none;
 }
+body #waifu-toggle {
+left: env(safe-area-inset-left, 0px);
+bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+z-index: 1099;
+display: grid;
+place-items: center;
+width: 30px;
+min-height: 64px;
+margin-left: 0;
+padding: 0 0 0 6px;
+border-radius: 0 12px 12px 0;
+background: color-mix(in srgb, var(--theme-color, #39c5bb) 12%, #f8fbfd);
+color: #28505b;
+box-shadow: 0 3px 14px #0b203326;
+font-family: inherit;
+font-weight: 600;
+line-height: 1.2;
+letter-spacing: 2px;
+transform: translateX(-110%);
+transition: transform .25s ease, visibility .25s;
+}
+[data-theme="dark"] #waifu-toggle {
+background: color-mix(in srgb, var(--theme-color, #39c5bb) 12%, #202934);
+color: #dcf8f6;
+}
+body #waifu-toggle.waifu-toggle-active {
+margin-left: 0;
+transform: translateX(-6px);
+}
+body #waifu-toggle.waifu-toggle-active:is(:hover, :focus-visible) {
+transform: translateX(0);
+}
+body #waifu-toggle:focus-visible {
+outline: 2px solid var(--theme-color, #39c5bb);
+outline-offset: -2px;
+}
+@media (pointer: coarse) {
+body #waifu-toggle { width: 44px; padding: 0; }
+body #waifu-toggle.waifu-toggle-active { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+body #waifu-toggle { transition: none; }
+}
 meting-js.no-destroy .aplayer.aplayer-fixed.aplayer-narrow {
 --slide-time: 270ms;
 --slide-ease: cubic-bezier(.4, 0, .2, 1);
