@@ -11,7 +11,7 @@ workbox.core.clientsClaim();
 
 // 注册成功后要立即缓存的资源列表
 // 具体缓存列表在gulpfile.js中配置，见下文
-workbox.precaching.precacheAndRoute([{"revision":"a507fe0bbbfc00fbea554a57931e3272","url":"./404.html"},{"revision":"ab3a2504217126fb518b9627ae7f495c","url":"./index.html"},{"revision":"a913df537b7d0eb8a8b5407f1a34a18c","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"b569d1aa7a288ca23e30affc80d793db","url":"./manifest.json"}], {
+workbox.precaching.precacheAndRoute([{"revision":"cccdecc8928ff6e9af5836d90bb50f31","url":"./404.html"},{"revision":"dd43f7301435eaf4551c126fa5650423","url":"./index.html"},{"revision":"9c021365a2a097cec4d3fe05e2a0a785","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"e4f0d6dbe4e36c958cac570aec4b16cc","url":"./manifest.json"}], {
   ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
   directoryIndex: "index.html",
 });
@@ -73,9 +73,8 @@ function bitifulPath({url, request, sameOrigin}) {
   if (url.origin === 'https://cdn.naihee.cn' && path.startsWith('/fonts/split/')) return;
   if (url.origin === 'https://cdn.naihee.cn' && /^\/(?:img\/|fonts\/|badge\/|(?:avatar|background)\.webp$)/.test(path)) return path;
   if (!sameOrigin) return;
-  if (/^\/assets\/backgrounds\/(thumb|mobile)\/[\w-]+\.webp$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
-  if (path === '/assets/backgrounds/background.webp') return '/background.webp';
-  if (/^\/assets\/backgrounds\/(mb14|mobile|movie)\.webp$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
+  if (/^\/assets\/backgrounds\/(thumb|mobile)\/[\w-]+\.avif$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
+  if (/^\/assets\/backgrounds\/(mb14|mobile|movie)\.avif$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
   if (/^\/fonts\/(fallback|lxgw-screen)\/.+\.(woff2|ttf)$/.test(path)) return path.replace('/fallback/', '/');
   if (/^\/vendor\/fortawesome-fontawesome-free-6\.0\.0\/.+\.woff2$/.test(path)) return path.replace('/vendor/', '/fonts/');
 }
@@ -116,7 +115,7 @@ const images = new workbox.strategies.CacheFirst({
     }),
   ],
 });
-workbox.routing.registerRoute(/\.(?:png|jpg|jpeg|gif|bmp|webp|svg|ico)$/, images);
+workbox.routing.registerRoute(/\.(?:png|jpg|jpeg|gif|bmp|webp|avif|svg|ico)$/, images);
 
 const fonts = new workbox.strategies.CacheFirst({
   cacheName: "fonts",
