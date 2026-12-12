@@ -1,0 +1,1 @@
+(()=>{function n(n,e){const s=document.createElement("script");s.src="https://sdk.51.la/"+n,s.async=!0,s.onload=e,document.head.appendChild(s)}n("js-sdk-pro.min.js",(()=>LA.init({id:"3LXj8hSRXLZYOOhI",ck:"3LXj8hSRXLZYOOhI",hashMode:!0}))),n("perf/js-sdk-perf.min.js",(()=>(new LingQue.Monitor).init({id:"3LXjX5ClyBM8CI1V",sendSpaPv:!0})))})();

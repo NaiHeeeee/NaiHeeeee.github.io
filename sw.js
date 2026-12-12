@@ -1,1 +1,277 @@
-const workboxVersion="5.1.3";importScripts("https://storage.googleapis.com/workbox-cdn/releases/5.1.3/workbox-sw.js"),workbox.core.setCacheNameDetails({prefix:"NaiHe"}),workbox.core.skipWaiting(),workbox.core.clientsClaim(),workbox.precaching.precacheAndRoute([{revision:"d1d88ff44e40faeca3336b86b3283368",url:"./404.html"},{revision:"53a898f747e18d2cabccc9bcab23e44b",url:"./index.html"},{revision:"ce1441fcbb8d2938ee283295b20d629b",url:"./tags/index.html"},{revision:"f595a809c8193b1ea38a8fa4760a72f3",url:"./tags/音乐/index.html"},{revision:"4de565957f80eb7317d416f5b92c82ee",url:"./tags/网站/index.html"},{revision:"2ff246c15142b342b91c5f291ac2a39d",url:"./tags/工具/index.html"},{revision:"45dcb6c3a55a9aa51c926b393910429a",url:"./tags/外挂标签/index.html"},{revision:"35843c5eb2d0cf2aa553c2897709ba34",url:"./tags/前端/index.html"},{revision:"3145b4067445d7a66c674cfa0d38db1a",url:"./tags/Markdown/index.html"},{revision:"da6d5d08d2e201929dd662861d88cfb1",url:"./social/link/index.html"},{revision:"776d624071e619eb4c25a405e56c5659",url:"./social/fcircle/index.html"},{revision:"a455fa70bc5c0b10f661c4c95ba6a0e1",url:"./site/time/index.html"},{revision:"2d43eacaef57135ded1c1f69a3ae5e76",url:"./site/status/index.html"},{revision:"82a8a10570de2585ccced31b2279a1ba",url:"./site/echarts/index.html"},{revision:"36e7b85a018e6e76d086eb8491ca25c7",url:"./site/census/index.html"},{revision:"6754e52561d91b011d464a6b9388684a",url:"./personal/house/index.html"},{revision:"5fcb4123732b7416ea5492f6474921a8",url:"./personal/bb/index.html"},{revision:"576843b984dbbcfe501671dc0fba4936",url:"./personal/about/index.html"},{revision:"c66f02c0584b5d47dbb3e3f9679e4019",url:"./life/music/index.html"},{revision:"05e359018ed824973fd761cd069f0504",url:"./life/movies/index.html"},{revision:"91de5131f2116f08359d8d89085f3b6d",url:"./life/games/index.html"},{revision:"72c04eb9065791372d5edbab68fb0605",url:"./life/animation/index.html"},{revision:"ae8cf27e234813cd4f1af6b0496818df",url:"./comments/index.html"},{revision:"5396e108a43782eb487c5dcb89fa188d",url:"./categories/index.html"},{revision:"e7c3d4b6f3c79bc733481eb9e849b624",url:"./categories/演示/index.html"},{revision:"fee6778a45c8cae2f7f9b59f9536ea81",url:"./categories/技术笔记/index.html"},{revision:"ecfd0fac238dd4b1bc09fa33747637c1",url:"./categories/在线工具/index.html"},{revision:"b9a15207499c02ccbd203fa7007b626e",url:"./box/pdf/index.html"},{revision:"72625ab545ba660bac2d8d948698c5d1",url:"./box/nav/index.html"},{revision:"c2125d943eb9ed2d1206d9222d06c4f4",url:"./box/hot/index.html"},{revision:"77fb6bafd3b4282be34602a4bc94df62",url:"./box/gallery/index.html"},{revision:"5518382527cc1a24ac9f131bf979fed3",url:"./box/air/index.html"},{revision:"34f338f8b138a26ba6dd82d5e0f805bf",url:"./archives/index.html"},{revision:"1f2bdec0ba1397801a04c10ac6e81cb6",url:"./archives/2025/index.html"},{revision:"a03a9de73d3309a2ae5aa9451f02dbf1",url:"./archives/2025/03/index.html"},{revision:"4b5a1b1f72f282ec3eb6357ce3fb64a7",url:"./archives/2023/index.html"},{revision:"d1cb10cc2dc378e030c5862a1cea71e8",url:"./archives/2023/12/index.html"},{revision:"af686742e5c5e3aa4686d1d87d081036",url:"./75a8ed31/index.html"},{revision:"356c42250f53a344cd231180906aa2d4",url:"./7138682c/index.html"},{revision:"5e2db373bcc998cded51923cd02b4aa4",url:"./2013454d/index.html"},{revision:"cb004426c9bd62ba16e200b048462887",url:"./lib/hbe.js"},{revision:"21e276a9458236b100f7aacffe6f6515",url:"./js/voyager_distance_data.js"},{revision:"24971090b8b1bd5d3f538d414e270fd3",url:"./js/utils.js"},{revision:"b3810513e04b13b2d18c6b779c883f85",url:"./js/tw_cn.js"},{revision:"6f0e1c6a21f9cd683bc121b92557cbf1",url:"./js/Meting.min.js"},{revision:"5dc59a7c321ad7d54fec9a752a3cd287",url:"./js/main.js"},{revision:"3b5c30fc9ea86f27dc8d809111e3ed28",url:"./js/live2d-widget-v3.js"},{revision:"c5e1f13cf2b125ab4d8637718a88e903",url:"./js/kslink.js"},{revision:"8c16b6229451188a65666aebd4e5139e",url:"./js/fomal.js"},{revision:"700e0d15ec466e9d4426377495af3fec",url:"./js/coin.js"},{revision:"ad86204468c17862db6f7cded0a4013f",url:"./js/census.js"},{revision:"8828519c2f2b71ff7b9529e1e46eeed6",url:"./js/bibi.js"},{revision:"149fcc60c1de0a818e111978d01cbd87",url:"./js/search/local-search.js"},{revision:"278e408a151db389ca3c94fa66cef060",url:"./js/search/algolia.js"},{revision:"58c46fb743b4cead688c7d14cf368d37",url:"./js/ali_font/font_3636804_gr02jmjr3y9.js"},{revision:"e6724c85c8e7b5a7fafbf86d14d33a4a",url:"./js/ali_font/font_3612150_kfv55xn3u2g.js"},{revision:"393e36fc6cb064af7e3fda91393746ca",url:"./js/ali_font/font_3586335_hsivh70x0fm.js"},{revision:"19ae109a437ea749f1afc3b879abe5df",url:"./js/ali_font/ali_font.js"},{revision:"d41d8cd98f00b204e9800998ecf8427e",url:"./css/var.css"},{revision:"dd1af3c36730c7ef47a7c1f4eab27bdb",url:"./css/kslink.css"},{revision:"0138f2c1ff88fef21537601c57c13f32",url:"./css/index.css"},{revision:"f1245164f762ee83309fa797a63fb868",url:"./css/hbe.style.css"},{revision:"b6e115f6b4b607a94719fa489fef4832",url:"./css/coin.css"},{revision:"a427afb0c573016ff735df29ecc371ab",url:"./manifest.json"},{revision:"574630c6f0834bda1cc21465879f7f89",url:"./search.xml"}],{directoryIndex:null}),workbox.precaching.cleanupOutdatedCaches(),workbox.routing.registerRoute(/\.(?:png|jpg|jpeg|gif|bmp|webp|svg|ico)$/,new workbox.strategies.CacheFirst({cacheName:"images",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.routing.registerRoute(/\.(?:eot|ttf|woff|woff2)$/,new workbox.strategies.CacheFirst({cacheName:"fonts",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.routing.registerRoute(/^https:\/\/cdn\.naihee\.cn/,new workbox.strategies.CacheFirst({cacheName:"naihe cdn cache",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.routing.registerRoute(/^https:\/\/cdn\.cbd\.int/,new workbox.strategies.CacheFirst({cacheName:"cdn.cbd.int cdn cache",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.routing.registerRoute(/^https:\/\/cdn\.staticfile\.net/,new workbox.strategies.CacheFirst({cacheName:"staticfile.net cdn cache",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.routing.registerRoute(/^https:\/\/npm\.elemecdn\.com/,new workbox.strategies.CacheFirst({cacheName:"npm.elemecdn.com cdn cache",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.routing.registerRoute(/^https:\/\/jsd\.onmicrosoft\.cn/,new workbox.strategies.CacheFirst({cacheName:"jsd.onmicrosoft.cn cdn cache",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.routing.registerRoute(/^https:\/\/lib\.baomitu\.com/,new workbox.strategies.CacheFirst({cacheName:"lib.baomitu.com cdn cache",plugins:[new workbox.expiration.ExpirationPlugin({maxEntries:1e3,maxAgeSeconds:2592e3}),new workbox.cacheableResponse.CacheableResponsePlugin({statuses:[0,200]})]})),workbox.googleAnalytics.initialize();
+importScripts("/workbox/workbox-sw.js");
+workbox.setConfig({ modulePathPrefix: "/workbox", debug: false });
+
+workbox.core.setCacheNameDetails({
+  prefix: "NaiHe",
+});
+
+self.skipWaiting();
+
+workbox.core.clientsClaim();
+
+// 注册成功后要立即缓存的资源列表
+// 具体缓存列表在gulpfile.js中配置，见下文
+workbox.precaching.precacheAndRoute([{"revision":"963633e2f69bfa37a2072a2dcfecacaf","url":"./404.html"},{"revision":"f589809212f11245460bef3da31a1039","url":"./index.html"},{"revision":"a913df537b7d0eb8a8b5407f1a34a18c","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"b569d1aa7a288ca23e30affc80d793db","url":"./manifest.json"}], {
+  ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
+  directoryIndex: "index.html",
+});
+
+// 清空过期缓存
+workbox.precaching.cleanupOutdatedCaches();
+
+workbox.routing.registerRoute(
+  ({ url, sameOrigin }) => sameOrigin && /^\/(?:vendor|js|css)\/.+\.(?:css|js)$/.test(url.pathname),
+  new workbox.strategies.NetworkFirst({
+    networkTimeoutSeconds: 3,
+    cacheName: "naihe-static",
+    plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 160, maxAgeSeconds: 604800 })],
+  })
+);
+
+// 同时覆盖整页打开和 PJAX 对文章的请求，仅保留无查询参数的公开文章。
+workbox.routing.registerRoute(
+  ({url, sameOrigin}) => sameOrigin && !url.search && /^\/[0-9a-f]{1,8}\/$/.test(url.pathname),
+  new workbox.strategies.NetworkFirst({
+    cacheName: "naihe-posts",
+    networkTimeoutSeconds: 4,
+    plugins: [
+      new workbox.cacheableResponse.CacheableResponsePlugin({statuses: [200]}),
+      new workbox.expiration.ExpirationPlugin({maxEntries: 30, maxAgeSeconds: 2592000}),
+    ],
+  })
+);
+
+workbox.routing.registerRoute(
+  ({request, sameOrigin}) => sameOrigin && request.mode === "navigate",
+  new workbox.strategies.NetworkOnly()
+);
+
+workbox.routing.setCatchHandler(({request}) => {
+  if (request.mode !== "navigate") return Response.error();
+  return new Response(
+    '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>网络暂时不可用</title><style>body{color-scheme:light dark;background:Canvas;color:CanvasText;font:18px/1.8 system-ui;margin:18vh auto;padding:24px;max-width:30em}a{color:inherit}button{font:inherit;border:0;border-radius:12px;padding:8px 22px;margin-right:24px;background:#167570;color:white}</style><h1>暂时无法连接</h1><p>当前页面没有离线副本。你可以返回首页，重新打开最近读过的文章。</p><button onclick="location.reload()">重试</button><a href="/">返回首页</a></html>',
+    {headers: {"Content-Type": "text/html; charset=utf-8"}, status: 503}
+  );
+});
+
+// 只保存分流开关，避免 Worker 休眠后丢失判断。
+const regionCache = caches.open('naihe-region');
+const regionKey = '/__asset-region';
+let mainlandUntil = regionCache.then(cache => cache.match(regionKey))
+  .then(response => response ? response.text() : 0).catch(() => 0);
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'asset-region') return;
+  const until = event.data.mainland === true ? Date.now() + 43200000 : 0;
+  mainlandUntil = Promise.resolve(until);
+  event.waitUntil(regionCache.then(cache => cache.put(regionKey, new Response(String(until)))));
+});
+
+function bitifulPath({url, request, sameOrigin}) {
+  const path = url.pathname;
+  if (url.search || !['image', 'font'].includes(request.destination)) return;
+  // 海外分片是同源分片的后备地址，避免再次请求同一个镜像。
+  if (url.origin === 'https://cdn.naihee.cn' && path.startsWith('/fonts/split/')) return;
+  if (url.origin === 'https://cdn.naihee.cn' && /^\/(?:img\/|fonts\/|badge\/|(?:avatar|background)\.webp$)/.test(path)) return path;
+  if (!sameOrigin) return;
+  if (/^\/assets\/backgrounds\/(thumb|mobile)\/[\w-]+\.webp$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
+  if (path === '/assets/backgrounds/background.webp') return '/background.webp';
+  if (/^\/assets\/backgrounds\/(mb14|mobile|movie)\.webp$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
+  if (/^\/fonts\/(fallback|lxgw-screen)\/.+\.(woff2|ttf)$/.test(path)) return path.replace('/fallback/', '/');
+  if (/^\/vendor\/fortawesome-fontawesome-free-6\.0\.0\/.+\.woff2$/.test(path)) return path.replace('/vendor/', '/fonts/');
+}
+
+const bitiful = new workbox.strategies.CacheFirst({
+  cacheName: 'naihe-bitiful',
+  plugins: [
+    new workbox.expiration.ExpirationPlugin({maxEntries: 240, maxAgeSeconds: 2592000}),
+    {cacheWillUpdate: async ({response}) => response.status === 200 && !response.headers.get('content-type')?.includes('text/html') ? response : null},
+  ],
+});
+let retryAfter = 0;
+workbox.routing.registerRoute(bitifulPath, async ({event, request, params}) => {
+  if (Date.now() < await mainlandUntil && Date.now() >= retryAfter) {
+    try {
+      const mirror = new Request('https://naihe-blogcdn.s3.bitiful.net' + params, {
+        credentials: 'omit', referrerPolicy: 'origin', signal: AbortSignal.timeout(2500),
+      });
+      const response = await bitiful.handle({event, request: mirror});
+      if (response.status === 200 && !response.headers.get('content-type')?.includes('text/html')) return response;
+      if (response.status === 403) retryAfter = Date.now() + 300000;
+    } catch {
+      retryAfter = Date.now() + 60000;
+    }
+  }
+  return (request.destination === 'font' ? fonts : images).handle({event, request});
+});
+
+const images = new workbox.strategies.CacheFirst({
+  cacheName: 'images',
+  plugins: [
+    new workbox.expiration.ExpirationPlugin({
+      maxEntries: 1000,
+      maxAgeSeconds: 60 * 60 * 24 * 30,
+    }),
+    new workbox.cacheableResponse.CacheableResponsePlugin({
+      statuses: [0, 200],
+    }),
+  ],
+});
+workbox.routing.registerRoute(/\.(?:png|jpg|jpeg|gif|bmp|webp|svg|ico)$/, images);
+
+const fonts = new workbox.strategies.CacheFirst({
+  cacheName: "fonts",
+  plugins: [
+    new workbox.expiration.ExpirationPlugin({
+      maxEntries: 1000,
+      maxAgeSeconds: 60 * 60 * 24 * 30,
+    }),
+    new workbox.cacheableResponse.CacheableResponsePlugin({
+      statuses: [0, 200],
+    }),
+  ],
+});
+workbox.routing.registerRoute(/\.(?:eot|ttf|woff|woff2)$/, fonts);
+
+// 谷歌字体（可选，不需要就注释掉）
+// workbox.routing.registerRoute(
+//   /^https:\/\/fonts\.googleapis\.com/,
+//   new workbox.strategies.StaleWhileRevalidate({
+//     cacheName: "google-fonts-stylesheets",
+//   })
+// );
+// workbox.routing.registerRoute(
+//   /^https:\/\/fonts\.gstatic\.com/,
+//   new workbox.strategies.CacheFirst({
+//     cacheName: "google-fonts-webfonts",
+//     plugins: [
+//       new workbox.expiration.ExpirationPlugin({
+//         maxEntries: 1000,
+//         maxAgeSeconds: 60 * 60 * 24 * 30,
+//       }),
+//       new workbox.cacheableResponse.CacheableResponsePlugin({
+//         statuses: [0, 200],
+//       }),
+//     ],
+//   })
+// );
+
+// naihe的CDN资源
+workbox.routing.registerRoute(
+  /^https:\/\/cdn\.naihee\.cn/,
+  new workbox.strategies.CacheFirst({
+    cacheName: 'naihe cdn cache',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 1000,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+      }),
+      new workbox.cacheableResponse.CacheableResponsePlugin({
+        statuses: [0, 200],
+      }),
+    ],
+  })
+)
+
+// cdn.cbd.int的CDN资源
+workbox.routing.registerRoute(
+  /^https:\/\/cdn\.cbd\.int/,
+  new workbox.strategies.CacheFirst({
+    cacheName: 'cdn.cbd.int cdn cache',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 1000,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+      }),
+      new workbox.cacheableResponse.CacheableResponsePlugin({
+        statuses: [0, 200],
+      }),
+    ],
+  })
+)
+
+// staticfile.net的CDN资源
+workbox.routing.registerRoute(
+  /^https:\/\/cdn\.staticfile\.net/,
+  new workbox.strategies.CacheFirst({
+    cacheName: 'staticfile.net cdn cache',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 1000,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+      }),
+      new workbox.cacheableResponse.CacheableResponsePlugin({
+        statuses: [0, 200],
+      }),
+    ],
+  })
+)
+
+// npm.elemecdn.com的CDN资源
+workbox.routing.registerRoute(
+  /^https:\/\/npm\.elemecdn\.com/,
+  new workbox.strategies.CacheFirst({
+    cacheName: 'npm.elemecdn.com cdn cache',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 1000,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+      }),
+      new workbox.cacheableResponse.CacheableResponsePlugin({
+        statuses: [0, 200],
+      }),
+    ],
+  })
+)
+
+// jsd.onmicrosoft.cn的CDN资源
+workbox.routing.registerRoute(
+  /^https:\/\/jsd\.onmicrosoft\.cn/,
+  new workbox.strategies.CacheFirst({
+    cacheName: 'jsd.onmicrosoft.cn cdn cache',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 1000,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+      }),
+      new workbox.cacheableResponse.CacheableResponsePlugin({
+        statuses: [0, 200],
+      }),
+    ],
+  })
+)
+
+// // lf6-cdn-tos.bytecdntp.com的CDN资源
+// workbox.routing.registerRoute(
+//   /^https:\/\/lf6-cdn-tos\.bytecdntp\.com/,
+//   new workbox.strategies.CacheFirst({
+//     cacheName: 'lf6-cdn-tos.bytecdntp.com cdn cache',
+//     plugins: [
+//       new workbox.expiration.ExpirationPlugin({
+//         maxEntries: 1000,
+//         maxAgeSeconds: 60 * 60 * 24 * 30,
+//       }),
+//       new workbox.cacheableResponse.CacheableResponsePlugin({
+//         statuses: [0, 200],
+//       }),
+//     ],
+//   })
+// )
+
+// lib.baomitu.com的CDN资源
+workbox.routing.registerRoute(
+  /^https:\/\/lib\.baomitu\.com/,
+  new workbox.strategies.CacheFirst({
+    cacheName: 'lib.baomitu.com cdn cache',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 1000,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+      }),
+      new workbox.cacheableResponse.CacheableResponsePlugin({
+        statuses: [0, 200],
+      }),
+    ],
+  })
+)
+
+workbox.googleAnalytics.initialize();
