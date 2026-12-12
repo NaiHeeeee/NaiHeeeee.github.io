@@ -11,7 +11,7 @@ workbox.core.clientsClaim();
 
 // 注册成功后要立即缓存的资源列表
 // 具体缓存列表在gulpfile.js中配置，见下文
-workbox.precaching.precacheAndRoute([{"revision":"e5b898639d41e5bf56cbb04978bcaf01","url":"./404.html"},{"revision":"b1c0945cb3aad7adab2c8869e435b1c6","url":"./index.html"},{"revision":"a913df537b7d0eb8a8b5407f1a34a18c","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"b569d1aa7a288ca23e30affc80d793db","url":"./manifest.json"}], {
+workbox.precaching.precacheAndRoute([{"revision":"a507fe0bbbfc00fbea554a57931e3272","url":"./404.html"},{"revision":"ab3a2504217126fb518b9627ae7f495c","url":"./index.html"},{"revision":"a913df537b7d0eb8a8b5407f1a34a18c","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"b569d1aa7a288ca23e30affc80d793db","url":"./manifest.json"}], {
   ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
   directoryIndex: "index.html",
 });
