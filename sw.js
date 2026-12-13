@@ -11,7 +11,7 @@ workbox.core.clientsClaim();
 
 // 注册成功后要立即缓存的资源列表
 // 具体缓存列表在gulpfile.js中配置，见下文
-workbox.precaching.precacheAndRoute([{"revision":"91dcae338fbad87ec8fc94592dc57c22","url":"./404.html"},{"revision":"a6c7537957c6fd13bd7b0661ced2914f","url":"./index.html"},{"revision":"9c021365a2a097cec4d3fe05e2a0a785","url":"./css/index.css"},{"revision":"0e15bec44e59fbb50639113c4a029501","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"e4f0d6dbe4e36c958cac570aec4b16cc","url":"./manifest.json"}], {
+workbox.precaching.precacheAndRoute([{"revision":"21e73ac57ce9d46e77e30692508ab855","url":"./404.html"},{"revision":"b2cc62df66f9fb8edd7fe546a8df92ce","url":"./index.html"},{"revision":"9c021365a2a097cec4d3fe05e2a0a785","url":"./css/index.css"},{"revision":"821a7ce1db8e8e1672bf061156c5209c","url":"./js/main.js"},{"revision":"73e1ac1a8a564eaf84e6208131bad296","url":"./js/utils.js"},{"revision":"e4f0d6dbe4e36c958cac570aec4b16cc","url":"./manifest.json"}], {
   ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
   directoryIndex: "index.html",
 });
@@ -57,8 +57,9 @@ workbox.routing.setCatchHandler(({request}) => {
 // 只保存分流开关，避免 Worker 休眠后丢失判断。
 const regionCache = caches.open('naihe-region');
 const regionKey = '/__asset-region';
+const isDomesticHost = /(?:^|\.)naihee\.cn$/i.test(self.location.hostname);
 let mainlandUntil = regionCache.then(cache => cache.match(regionKey))
-  .then(response => response ? response.text() : 0).catch(() => 0);
+  .then(async response => response ? (Number(await response.text()) || 0) : 0).catch(() => 0);
 self.addEventListener('message', event => {
   if (event.data?.type === 'blog-version') {
     event.source.postMessage({
@@ -69,6 +70,7 @@ self.addEventListener('message', event => {
   }
   if (event.data?.type !== 'asset-region') return;
   const until = event.data.mainland === true ? Date.now() + 43200000 : 0;
+  if (!until) retryAfter = 0;
   mainlandUntil = Promise.resolve(until);
   event.waitUntil(regionCache.then(cache => cache.put(regionKey, new Response(String(until)))));
 });
@@ -79,7 +81,8 @@ function bitifulPath({url, request, sameOrigin}) {
   // 海外分片是同源分片的后备地址，避免再次请求同一个镜像。
   if (url.origin === 'https://cdn.naihee.cn' && path.startsWith('/fonts/split/')) return;
   if (url.origin === 'https://cdn.naihee.cn' && /^\/(?:img\/|fonts\/|badge\/|(?:avatar|background)\.webp$)/.test(path)) return path;
-  if (!sameOrigin) return;
+  // 国内多吉云线路（*.naihee.cn）同源静态资源本身就在国内 CDN，跳过二次跨域改写，省去额外 TLS 握手。
+  if (!sameOrigin || isDomesticHost) return;
   if (/^\/assets\/backgrounds\/(thumb|mobile)\/[\w-]+\.avif$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
   if (/^\/assets\/backgrounds\/(mb14|mobile|movie)\.avif$/.test(path)) return path.replace('/assets/backgrounds/', '/img/');
   if (/^\/fonts\/(fallback|lxgw-screen)\/.+\.(woff2|ttf)$/.test(path)) return path.replace('/fallback/', '/');
@@ -195,14 +198,14 @@ workbox.routing.registerRoute(
   })
 )
 
-// staticfile.net的CDN资源
+// registry.npmmirror.com 与 cdn.jsdelivr.net（Algolia / Twikoo / MathJax 双源缓存）
 workbox.routing.registerRoute(
-  /^https:\/\/cdn\.staticfile\.net/,
+  /^https:\/\/(?:registry\.npmmirror\.com|cdn\.jsdelivr\.net)\//,
   new workbox.strategies.CacheFirst({
-    cacheName: 'staticfile.net cdn cache',
+    cacheName: 'npm-cdn-cache',
     plugins: [
       new workbox.expiration.ExpirationPlugin({
-        maxEntries: 1000,
+        maxEntries: 200,
         maxAgeSeconds: 60 * 60 * 24 * 30,
       }),
       new workbox.cacheableResponse.CacheableResponsePlugin({
@@ -210,24 +213,7 @@ workbox.routing.registerRoute(
       }),
     ],
   })
-)
-
-// npm.elemecdn.com的CDN资源
-workbox.routing.registerRoute(
-  /^https:\/\/npm\.elemecdn\.com/,
-  new workbox.strategies.CacheFirst({
-    cacheName: 'npm.elemecdn.com cdn cache',
-    plugins: [
-      new workbox.expiration.ExpirationPlugin({
-        maxEntries: 1000,
-        maxAgeSeconds: 60 * 60 * 24 * 30,
-      }),
-      new workbox.cacheableResponse.CacheableResponsePlugin({
-        statuses: [0, 200],
-      }),
-    ],
-  })
-)
+);
 
 // jsd.onmicrosoft.cn的CDN资源
 workbox.routing.registerRoute(
@@ -236,7 +222,7 @@ workbox.routing.registerRoute(
     cacheName: 'jsd.onmicrosoft.cn cdn cache',
     plugins: [
       new workbox.expiration.ExpirationPlugin({
-        maxEntries: 1000,
+        maxEntries: 200,
         maxAgeSeconds: 60 * 60 * 24 * 30,
       }),
       new workbox.cacheableResponse.CacheableResponsePlugin({
@@ -244,40 +230,4 @@ workbox.routing.registerRoute(
       }),
     ],
   })
-)
-
-// // lf6-cdn-tos.bytecdntp.com的CDN资源
-// workbox.routing.registerRoute(
-//   /^https:\/\/lf6-cdn-tos\.bytecdntp\.com/,
-//   new workbox.strategies.CacheFirst({
-//     cacheName: 'lf6-cdn-tos.bytecdntp.com cdn cache',
-//     plugins: [
-//       new workbox.expiration.ExpirationPlugin({
-//         maxEntries: 1000,
-//         maxAgeSeconds: 60 * 60 * 24 * 30,
-//       }),
-//       new workbox.cacheableResponse.CacheableResponsePlugin({
-//         statuses: [0, 200],
-//       }),
-//     ],
-//   })
-// )
-
-// lib.baomitu.com的CDN资源
-workbox.routing.registerRoute(
-  /^https:\/\/lib\.baomitu\.com/,
-  new workbox.strategies.CacheFirst({
-    cacheName: 'lib.baomitu.com cdn cache',
-    plugins: [
-      new workbox.expiration.ExpirationPlugin({
-        maxEntries: 1000,
-        maxAgeSeconds: 60 * 60 * 24 * 30,
-      }),
-      new workbox.cacheableResponse.CacheableResponsePlugin({
-        statuses: [0, 200],
-      }),
-    ],
-  })
-)
-
-workbox.googleAnalytics.initialize();
+);

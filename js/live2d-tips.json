@@ -1,0 +1,80 @@
+{
+  "mouseover": [
+    {"selector": "#live2d", "text": "想和我一起看看星星吗？"},
+    {"selector": "#waifu-tool-hitokoto", "text": "一起读一句今天偶遇的话吧。"},
+    {"selector": "#waifu-tool-asteroids", "text": "来玩一局小游戏吗？"},
+    {"selector": "#waifu-tool-express", "text": "猜猜我下一个表情是什么？"},
+    {"selector": "#waifu-tool-photo", "text": "等一下，让我摆个姿势。"},
+    {"selector": "#waifu-tool-info", "text": "这里能看到我在网页里活动的秘密。"},
+    {"selector": "#waifu-tool-quit", "text": "想找我的时候，点左下角的「流萤」就好。"},
+    {"selector": "#search-button .search", "text": "还记得几个关键词吗？我们一起找找。"},
+    {"selector": "#meihua-button", "text": "挑个喜欢的颜色吧，我陪你慢慢试。"},
+    {"selector": "#nightmode-button", "text": "想换一换这片天空的颜色吗？"},
+    {"selector": "#recent-posts .article-title", "text": "一起读读<span>《{text}》</span>吧。"},
+    {"selector": "#article-container .copy-button", "text": "点这里就能带走这段代码。"},
+    {"selector": "#to_comment", "text": "读到这里，有什么想和大家分享的吗？"},
+    {"selector": "#readmode", "text": "想安静地读一会儿吗？"},
+    {"selector": "#go-up", "text": "要一起回到页首吗？"},
+    {"selector": "meting-js[fixed] .aplayer-pic", "text": "读文章的时候，你喜欢听什么歌？"},
+    {"selector": "meting-js[fixed] .aplayer-icon-forward", "text": "下一首会是什么旋律呢？"},
+    {"selector": "meting-js[fixed] .aplayer-icon-back", "text": "还想再听一遍上一首吗？"},
+    {"selector": "a[href^='/tags/']", "text": "沿着标签走，还能遇见相似的故事。"},
+    {"selector": "a[href^='/categories/']", "text": "从这个分类里挑一篇看看吧。"}
+  ],
+  "firefly": {
+    "头顶": ["咦，头顶怎么多了一对猫耳？", "轻一点，耳朵会痒的。"],
+    "刘海": ["戴上墨镜，认得出我吗？", "这样看起来够酷吗？"],
+    "脸颊": ["唔……别戳我的脸啦。"],
+    "左侧后发": ["怎么啦？头发上沾了什么吗？"],
+    "右侧后发": ["被你发现了，今天的头发有点乱呢。"],
+    "手": ["有些心情，握住手就能明白。"],
+    "身体": ["我会，点燃星海！"],
+    "鞋子": ["哎呀！差点没坐稳。"],
+    "蛋糕": ["要一起吃橡木蛋糕卷吗？"],
+    "饮料": ["喝一口，休息一下吧。"],
+    "default": [
+      "我在这里。",
+      "下一站，想去哪里？",
+      "一起去看星海吧！"
+    ]
+  },
+  "click": [
+    {"selector": "#waifu-tool-express", "text": "这个表情怎么样？"},
+    {"selector": "[data-theme='dark'] #nightmode-button", "text": "灯熄了，刚好可以一起看星星。"},
+    {"selector": "[data-theme='light'] #nightmode-button", "text": "天亮了，窗边的位置留给你。"}
+  ],
+  "seasons": [
+    {"date": "01/01", "text": "<span>元旦</span>了呢，新的一年又开始了，今年是{year}年～"},
+    {"date": "02/14", "text": "又是一年<span>情人节</span>，{year}年找到对象了嘛～"},
+    {"date": "03/08", "text": "今天是<span>国际妇女节</span>！"},
+    {"date": "03/12", "text": "今天是<span>植树节</span>，要保护环境呀！"},
+    {"date": "04/01", "text": "悄悄告诉你一个秘密～<span>今天是愚人节，不要被骗了哦～</span>"},
+    {"date": "05/01", "text": "今天是<span>五一劳动节</span>，计划好假期去哪里了吗～"},
+    {"date": "06/01", "text": "<span>儿童节</span>了呢，快活的时光总是短暂，要是永远长不大该多好啊…"},
+    {"date": "09/03", "text": "<span>中国人民抗日战争胜利纪念日</span>，铭记历史、缅怀先烈、珍爱和平、开创未来。"},
+    {"date": "09/10", "text": "<span>教师节</span>，在学校要给老师问声好呀～"},
+    {"date": "10/01", "text": "<span>国庆节</span>到了，为祖国母亲庆生！"},
+    {"date": "11/05-11/12", "text": "今年的<span>双十一</span>是和谁一起过的呢～"},
+    {"date": "12/20-12/31", "text": "这几天是<span>圣诞节</span>，主人肯定又去剁手买买买了～"}
+  ],
+  "time": [
+    {"hour": "6-7", "text": "早上好！一日之计在于晨，美好的一天就要开始了～"},
+    {"hour": "8-11", "text": "上午好！工作顺利嘛，不要久坐，多起来走动走动哦！"},
+    {"hour": "12-13", "text": "中午了，工作了一个上午，现在是午餐时间！"},
+    {"hour": "14-17", "text": "午后很容易犯困呢，今天的运动目标完成了吗？"},
+    {"hour": "18-19", "text": "傍晚了！窗外夕阳的景色很美丽呢，最美不过夕阳红～"},
+    {"hour": "20-21", "text": "晚上好，今天过得怎么样？"},
+    {"hour": "22-23", "text": ["已经这么晚了呀，早点休息吧，晚安～", "深夜时要爱护眼睛呀！"]},
+    {"hour": "0-5", "text": "你是夜猫子呀？这么晚还不睡觉，明天起的来嘛？"}
+  ],
+  "message": {
+    "default": [
+      "要不要休息一下？我带了橡木蛋糕卷。",
+      "偶尔停下来看看风景，也很不错呢。",
+      "等你读完，我们再一起出发吧。"
+    ],
+    "console": "你也对这片星空背后的代码感兴趣吗？",
+    "copy": "记得把出处也一起记下来哦。",
+    "visibilitychange": "欢迎回来，我们接着看吧。"
+  }
+}

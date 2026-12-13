@@ -3,7 +3,7 @@
     [
       "NaiHe",
       "https://naihee.com",
-      "https://cdn.naihee.cn/avatar.webp"
+      "/img/avatar.avif"
     ],
     [
       "Hexo",
@@ -23,12 +23,12 @@
     [
       "安知鱼",
       "https://blog.anheyu.com",
-      "https://npm.elemecdn.com/anzhiyu-blog-static@1.0.4/img/avatar.jpg"
+      "https://cdn.jsdelivr.net/npm/anzhiyu-blog-static@1.0.4/img/avatar.jpg"
     ],
     [
       "Akilarの糖果屋",
       "https://akilar.top",
-      "https://npm.elemecdn.com/akilar-friends@latest/avatar/akilar.top.jpg"
+      "https://cdn.jsdelivr.net/npm/akilar-friends@latest/avatar/akilar.top.jpg"
     ]
   ]
 }
