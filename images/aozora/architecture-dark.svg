@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="296" viewBox="0 0 1200 296"
+     role="img" aria-labelledby="title description">
+  <title id="title">晴窗 Aozora 架构与构建形态</title>
+  <desc id="description">展示本地原生资源库、RSA-3072 签名分包与自定义素材经由基于 Unity 6 与 URP 的晴窗核心播放器，分别构建为挂载 SpineUnity 的场景播放版和不含 Spine 的基础管理版。</desc>
+
+  <rect x="1" y="1" width="1198" height="294" rx="20" fill="#121922" stroke="#28394B" stroke-width="2"/>
+
+  <!-- Stage 1: Inputs & Local Tooling -->
+  <g id="stage-inputs">
+    <rect x="28" y="34" width="304" height="228" rx="14" fill="#19232E" stroke="#28394B" stroke-width="1.8"/>
+    <text x="48" y="70" fill="#9BB3C9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600">资源与本地输入</text>
+
+    <g font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-weight="600">
+      <rect x="48" y="88" width="126" height="42" rx="8" fill="#212F3E" stroke="#34495E" stroke-width="1.2"/>
+      <text x="111" y="114" text-anchor="middle" fill="#ECF4FA" font-size="15">library.json</text>
+
+      <rect x="186" y="88" width="126" height="42" rx="8" fill="#212F3E" stroke="#34495E" stroke-width="1.2"/>
+      <text x="249" y="114" text-anchor="middle" fill="#ECF4FA" font-size="16">.ldpack</text>
+
+      <rect x="48" y="142" width="126" height="42" rx="8" fill="#2E2716" stroke="#705B24" stroke-width="1.2"/>
+      <text x="111" y="168" text-anchor="middle" fill="#F5D36C" font-size="16">RSA-3072</text>
+
+      <rect x="186" y="142" width="126" height="42" rx="8" fill="#212F3E" stroke="#34495E" stroke-width="1.2"/>
+      <text x="249" y="168" text-anchor="middle" fill="#AFC4D8" font-size="15">WAV / Cursor</text>
+    </g>
+
+    <text x="48" y="222" fill="#9BB3C9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="15">LibraryTool · ResourceUpdater</text>
+    <text x="48" y="244" fill="#7D96AE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14">修订库维护 · 签名制包 · 开场媒体</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M342 148h36m-9-8 9 8-9 8" fill="none" stroke="#38B2F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 2: Core Player -->
+  <g id="stage-core">
+    <rect x="388" y="26" width="348" height="244" rx="16" fill="#152638" stroke="#38B2F0" stroke-width="2"/>
+    <text x="412" y="62" fill="#6AC7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600" letter-spacing="0.4">UNITY 6 · URP · 默认离线</text>
+    <text x="412" y="104" fill="#F0F6FC" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="27" font-weight="700">Aozora Core</text>
+    <text x="412" y="142" fill="#C7D9EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="17">DesktopHost · WorkerW / 遮挡 / 直触</text>
+    <text x="412" y="174" fill="#C7D9EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="17">LumaDeck.Core · 内容寻址库与校验</text>
+    <text x="412" y="206" fill="#C7D9EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="17">Aozora.Playback · 场景播放抽象层</text>
+    <text x="412" y="244" fill="#6AC7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">MPL-2.0 · 启动器与原子回滚更新</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M746 148h22M768 85v126M768 85h30m-9-8 9 8-9 8M768 211h30m-9-8 9 8-9 8"
+        fill="none" stroke="#38B2F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 3: Editions -->
+  <g id="stage-editions" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <!-- Playback Edition -->
+    <rect x="808" y="26" width="364" height="118" rx="14" fill="#19232E" stroke="#28394B" stroke-width="1.8"/>
+    <text x="830" y="64" fill="#ECF4FA" font-size="21" font-weight="700">场景播放版</text>
+    <text x="1150" y="64" text-anchor="end" fill="#6AC7FA" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="600">-WithSpine</text>
+    <text x="830" y="96" fill="#C7D9EA" font-size="16">挂载 SpineUnity · 专有许可隔离</text>
+    <text x="830" y="124" fill="#8EA7BF" font-size="15">4× SSAA · 窗口预览 · 桌面互动壁纸</text>
+
+    <!-- Base Edition -->
+    <rect x="808" y="152" width="364" height="118" rx="14" fill="#19232E" stroke="#28394B" stroke-width="1.8"/>
+    <text x="830" y="190" fill="#ECF4FA" font-size="21" font-weight="700">基础管理版</text>
+    <text x="1150" y="190" text-anchor="end" fill="#6AC7FA" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="600">main 分支</text>
+    <text x="830" y="222" fill="#C7D9EA" font-size="16">不含 Spine 运行时 · 可独立构建</text>
+    <text x="830" y="250" fill="#8EA7BF" font-size="15">本地库管理 · 全库校验 · 离线导入</text>
+  </g>
+</svg>
